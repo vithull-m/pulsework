@@ -23,10 +23,19 @@ app.use((err, req, res, next) => {
   console.error(err);
   res.status(500).json({ message: "Server error" });
 });
+app.use((req, res) => {
+  res.status(404).json({ message: "Not found" });
+});
+app.use("/", (req, res) => {
+  res.status(200).json({ message: "Welcome to PulseWorks API" });
+});
 const port = process.env.PORT || 5001;
 export default app;
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
   app.listen(port, () => {
     console.log(`PulseWorks API running on port ${port}`);
   });
