@@ -1,0 +1,8 @@
+# Dependencies
+node_modules/
+dist/
+
+# Environment variables and local secrets
+.env
+.env.*
+!.env.example
