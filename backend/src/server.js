@@ -23,10 +23,8 @@ app.use((err, req, res, next) => {
   console.error(err);
   res.status(500).json({ message: "Server error" });
 });
-app.use((req, res) => {
-  res.status(404).json({ message: "Not found" });
-});
-app.use("/", (req, res) => {
+
+app.get("/", (req, res) => {
   res.status(200).json({ message: "Welcome to PulseWorks API" });
 });
 const port = process.env.PORT || 5001;
