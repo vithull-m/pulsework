@@ -1,5 +1,5 @@
 import "dotenv/config";
-import { supabase } from "./src/lib/supabase.js";
+import { supabase } from "./lib/supabase.js";
 
 const email = process.env.ADMIN_EMAIL?.toLowerCase().trim();
 const name = process.env.ADMIN_NAME?.trim();

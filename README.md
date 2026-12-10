@@ -8,7 +8,7 @@ long-lived Express API or serve the Vite app.
 ## Supabase setup
 
 1. Create a Supabase project.
-2. Apply `supabase/migrations/20261209000000_initial_schema.sql` in the
+2. Apply `database.sql` in the
    Supabase SQL Editor.
 3. Copy the project URL, publishable/anon key, and service-role/secret key
    from the project API settings. Keep the service-role key private.
@@ -29,3 +29,5 @@ For local development, create `backend/.env` from `backend/.env.example` and
 `frontend/.env` from `frontend/.env.example`. The root `.env.example` is for
 the optional Docker Compose setup, which builds the frontend and API locally
 while connecting to your Supabase project.
+
+The schema is kept in the root `database.sql` file; there is no `supabase/` directory. To deploy, use Render for the Node API and Vercel for the Vite frontend. Render needs `SUPABASE_URL`, the private `SUPABASE_SERVICE_ROLE_KEY`, and the Vercel origin in `FRONTEND_URL`. Vercel needs `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and `VITE_API_URL` ending in `/api`.
