@@ -31,3 +31,28 @@ the optional Docker Compose setup, which builds the frontend and API locally
 while connecting to your Supabase project.
 
 The schema is kept in the root `database.sql` file; there is no `supabase/` directory. To deploy, use Render for the Node API and Vercel for the Vite frontend. Render needs `SUPABASE_URL`, the private `SUPABASE_SERVICE_ROLE_KEY`, and the Vercel origin in `FRONTEND_URL`. Vercel needs `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and `VITE_API_URL` ending in `/api`.
+
+## GitHub Actions
+
+The workflow in `.github/workflows/deploy.yml` runs the backend Jest API tests
+with coverage and builds the frontend on pushes and pull requests targeting
+`main`. A successful push to `main` also deploys the frontend to Vercel and
+triggers the Render API deploy hook. Either deployment is skipped with a
+workflow notice until its required secrets are present.
+
+Add these repository Actions secrets before enabling production deployments:
+
+- `VERCEL_TOKEN`, `VERCEL_ORG_ID`, and `VERCEL_PROJECT_ID`
+- `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and `VITE_API_URL` (the
+  deployed Render API URL ending in `/api`)
+- `RENDER_DEPLOY_HOOK_URL` (the deploy hook URL for the Render API service)
+
+Set `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `FRONTEND_URL` in the
+Render service's environment settings as described above. Configure the Vercel
+project to use `frontend` as its root directory. If Render auto-deploys from
+GitHub, disable it to avoid duplicate deployments; this workflow triggers the
+deploy hook only after tests and the frontend build pass. The Jest coverage
+report is available as the `backend-jest-coverage` workflow artifact.
+
+To run backend tests locally, run `npm ci` and then `npm run test:coverage` from
+`backend`. The API tests mock Supabase and do not require a live project.
